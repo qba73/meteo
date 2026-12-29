@@ -5,11 +5,11 @@
 // 0.61s Location: Lodz,PL, Weather: Cloudy 2.3°C
 // 0.61s Location: Killarney,IE, Weather: Cloudy 12.0°C
 // 0.61s Location: Vilnius,LT, Weather: Cloudy 4.3°C
-// 0.61s Location: Berlin,DE, Weather: Partlycloudy_night 3.8°C
+// 0.61s Location: Berlin,DE, Weather: Partly Cloudy 3.8°C
 // 0.62s Location: Castlebar,IE, Weather: Cloudy 12.7°C
-// 0.62s Location: Belfast,UK, Weather: Lightrain 10.5°C
+// 0.62s Location: Belfast,UK, Weather: Light Rain 10.5°C
 // 0.62s Location: Dublin,IE, Weather: Cloudy 12.2°C
-// 0.63s Location: Warsaw,PL, Weather: Partlycloudy_night 3.6°C
+// 0.63s Location: Warsaw,PL, Weather: Partly Cloudy 3.6°C
 // 0.63s Location: London,UK, Weather: Cloudy 11.5°C
 // 2.24s Location: Vienna,AT, Weather: Cloudy 4.6°C
 // 2.24s elapsed
