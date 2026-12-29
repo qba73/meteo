@@ -49,6 +49,11 @@ func main() {
 }
 ```
 
+`Weather.Summary` describes the weather without the time-of-day suffix from the
+[MET icon code](https://github.com/metno/weathericons/blob/main/weather/legend.csv).
+For example, `partlycloudy_day`, `partlycloudy_night` and `partlycloudy_polartwilight`
+all give `partly cloudy`. Unknown codes return an empty summary.
+
 The code sample below shows a basic example of how the meteo package can fetch weather statuses concurrently.
 
 ```go

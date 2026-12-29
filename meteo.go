@@ -147,31 +147,56 @@ func toPlaceAndCountry(location string) (string, string, error) {
 }
 
 var weatherIconDescription = map[string]string{
-	"rain":                   "rain",
-	"heavyrain":              "heavy rain",
-	"lightrain":              "light rain",
-	"cloudy":                 "cloudy",
-	"heavyrainshowers_night": "heavy rain showers",
-	"heavyrainshowers_day":   "heavy rain showers",
-	"rainshowers_day":        "rain showers",
-	"rainshowers_night":      "rain showers",
-	"lightrainshowers_day":   "light showers",
-	"lightrainshowers_night": "light showers",
-	"partlycloudy_day":       "partly cloudy",
-	"partlycloudy_night":     "partly cloudy",
-	"fair_day":               "fair",
-	"fair_night":             "fair",
-	"fog":                    "fog",
-	"clearsky_night":         "clear sky",
-	"clearsky_day":           "clear sky",
+	"clearsky":                     "clear sky",
+	"fair":                         "fair",
+	"partlycloudy":                 "partly cloudy",
+	"cloudy":                       "cloudy",
+	"fog":                          "fog",
+	"lightrain":                    "light rain",
+	"rain":                         "rain",
+	"heavyrain":                    "heavy rain",
+	"lightrainandthunder":          "light rain and thunder",
+	"rainandthunder":               "rain and thunder",
+	"heavyrainandthunder":          "heavy rain and thunder",
+	"lightrainshowers":             "light showers",
+	"rainshowers":                  "rain showers",
+	"heavyrainshowers":             "heavy rain showers",
+	"lightrainshowersandthunder":   "light rain showers and thunder",
+	"rainshowersandthunder":        "rain showers and thunder",
+	"heavyrainshowersandthunder":   "heavy rain showers and thunder",
+	"lightsleet":                   "light sleet",
+	"sleet":                        "sleet",
+	"heavysleet":                   "heavy sleet",
+	"lightsleetandthunder":         "light sleet and thunder",
+	"sleetandthunder":              "sleet and thunder",
+	"heavysleetandthunder":         "heavy sleet and thunder",
+	"lightsleetshowers":            "light sleet showers",
+	"sleetshowers":                 "sleet showers",
+	"heavysleetshowers":            "heavy sleet showers",
+	"lightssleetshowersandthunder": "light sleet showers and thunder",
+	"sleetshowersandthunder":       "sleet showers and thunder",
+	"heavysleetshowersandthunder":  "heavy sleet showers and thunder",
+	"lightsnow":                    "light snow",
+	"snow":                         "snow",
+	"heavysnow":                    "heavy snow",
+	"lightsnowandthunder":          "light snow and thunder",
+	"snowandthunder":               "snow and thunder",
+	"heavysnowandthunder":          "heavy snow and thunder",
+	"lightsnowshowers":             "light snow showers",
+	"snowshowers":                  "snow showers",
+	"heavysnowshowers":             "heavy snow showers",
+	"lightssnowshowersandthunder":  "light snow showers and thunder",
+	"snowshowersandthunder":        "snow showers and thunder",
+	"heavysnowshowersandthunder":   "heavy snow showers and thunder",
 }
 
 func getSymbolDescription(symbol string) string {
-	desc, ok := weatherIconDescription[symbol]
-	if !ok {
-		return ""
+	base, suffix, _ := strings.Cut(symbol, "_")
+	switch suffix {
+	case "day", "night", "polartwilight":
+		symbol = base
 	}
-	return desc
+	return weatherIconDescription[symbol]
 }
 
 func getEnv(key, fallback string) string {

@@ -166,3 +166,46 @@ func TestClientFormatsWeatherInfoOnValidInput(t *testing.T) {
 		t.Errorf("want %s, got %s", want, got)
 	}
 }
+
+func TestWeatherSummaryIgnoresIconTimeOfDay(t *testing.T) {
+	t.Parallel()
+
+	for _, tc := range []struct {
+		symbol string
+		want   string
+	}{
+		{"partlycloudy_day", "partly cloudy"},
+		{"partlycloudy_night", "partly cloudy"},
+		{"partlycloudy_polartwilight", "partly cloudy"},
+		{"lightrainshowers_night", "light showers"},
+		{"snowshowers_day", "snow showers"},
+		{"heavysleetshowers_night", "heavy sleet showers"},
+		{"rainshowersandthunder_polartwilight", "rain showers and thunder"},
+		{"lightssleetshowersandthunder_day", "light sleet showers and thunder"},
+		{"lightssnowshowersandthunder_night", "light snow showers and thunder"},
+		{"snow", "snow"},
+		{"fog", "fog"},
+		{"partlycloudy_unknown", ""},
+		{"unknown_day", ""},
+		{"", ""},
+	} {
+		t.Run(tc.symbol, func(t *testing.T) {
+			ts := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+				fmt.Fprintf(w, `{"properties":{"timeseries":[{"data":{"next_1_hours":{"summary":{"symbol_code":%q}}}}]}}`, tc.symbol)
+			}))
+			defer ts.Close()
+
+			client, err := meteo.NewClient(meteo.WithBaseURL(ts.URL))
+			if err != nil {
+				t.Fatal(err)
+			}
+			got, err := client.GetWeatherForCoordinates(context.Background(), 52.52, 13.41)
+			if err != nil {
+				t.Fatal(err)
+			}
+			if got.Summary != tc.want {
+				t.Errorf("summary for %q: got %q, want %q", tc.symbol, got.Summary, tc.want)
+			}
+		})
+	}
+}
