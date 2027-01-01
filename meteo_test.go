@@ -5,6 +5,7 @@ import (
 	"context"
 	"fmt"
 	"io"
+	"math"
 	"net/http"
 	"net/http/httptest"
 	"net/url"
@@ -164,5 +165,46 @@ func TestClientFormatsWeatherInfoOnValidInput(t *testing.T) {
 	want := "Sunny -3.1°C"
 	if want != got {
 		t.Errorf("want %s, got %s", want, got)
+	}
+}
+
+func TestCelsiusToFahrenheit(t *testing.T) {
+	t.Parallel()
+
+	tests := []struct {
+		name    string
+		celsius float64
+		want    float64
+	}{
+		{name: "equal point", celsius: -40, want: -40},
+		{name: "freezing", celsius: 0, want: 32},
+		{name: "boiling", celsius: 100, want: 212},
+		{name: "mild", celsius: 13.7, want: 56.66},
+		{name: "negative fractional", celsius: -3.12, want: 26.384},
+		{name: "body temp", celsius: 37, want: 98.6},
+	}
+
+	for _, tc := range tests {
+		t.Run(tc.name, func(t *testing.T) {
+			t.Parallel()
+			got := meteo.CelsiusToFahrenheit(tc.celsius)
+			if math.Abs(got-tc.want) > 1e-9 {
+				t.Errorf("CelsiusToFahrenheit(%v) = %v, want %v", tc.celsius, got, tc.want)
+			}
+		})
+	}
+}
+
+func TestWeatherTempFahrenheit(t *testing.T) {
+	t.Parallel()
+
+	w := meteo.Weather{Summary: "rain", Temp: 13.7}
+	got := w.TempFahrenheit()
+	want := 56.66
+	if math.Abs(got-want) > 1e-9 {
+		t.Errorf("TempFahrenheit() = %v, want %v", got, want)
+	}
+	if w.String() != "Rain 13.7°C" {
+		t.Errorf("String() = %q, want %q", w.String(), "Rain 13.7°C")
 	}
 }
