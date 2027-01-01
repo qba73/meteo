@@ -363,11 +363,21 @@ func (c *Client) dumpResponse(res *http.Response) {
 	fmt.Fprintln(c.Debug)
 }
 
+// CelsiusToFahrenheit converts a temperature in degrees Celsius to degrees Fahrenheit.
+func CelsiusToFahrenheit(c float64) float64 {
+	return c*9/5 + 32
+}
+
 // Weather represents weather conditions
 // in a geographical region.
 type Weather struct {
 	Summary string
 	Temp    float64
+}
+
+// TempFahrenheit returns the temperature in degrees Fahrenheit.
+func (w Weather) TempFahrenheit() float64 {
+	return CelsiusToFahrenheit(w.Temp)
 }
 
 // String implements stringer interface.
