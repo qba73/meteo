@@ -22,3 +22,22 @@ vendor/
 
 # Binary
 
+# Local environment
+.env
+.env.*
+!.env.example
+
+# Local configuration
+config.local.yaml
+config.local.json
+credentials.json
+
+# Private keys
+*.key
+*.p12
+*.pfx
+
+# Local integration data
+.local/
+secrets/
+customer-data/
