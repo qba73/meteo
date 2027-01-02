@@ -114,7 +114,12 @@ func getWeather(location string, ch chan<- string) {
 }
 ```
 
-### Working with geographical coordinates
+### Geographical data
+
+Location lookup is provided by [geonames](https://github.com/qba73/geonames),
+a Go client for GeoNames Web Services.
+
+The library provides geographical coordinates, postal code lookups and elevation data.
 
 ### Automation use cases
 
@@ -188,6 +193,9 @@ Suggestions and contributions are welcome.
 > Weather forecast from Yr, delivered by the Norwegian Meteorological Institute and NRK.
 
 Applications using `meteo` library must comply with the [MET Norway API Terms of Service](https://api.met.no/doc/TermsOfService?utm_source=chatgpt.com). This includes identifying requests with a descriptive User-Agent containing application and contact information, respecting HTTP caching directives, and avoiding unnecessary API requests. Weather data is provided by the Norwegian Meteorological Institute (MET Norway) under the [Creative Commons Attribution 4.0 International License](https://creativecommons.org/licenses/by/4.0/). Applications must provide appropriate attribution and indicate any modifications to the original data.
+
+
+
 
 ## Contributing
 

@@ -110,6 +110,10 @@ func getWeather(location string, ch chan<- string) {
 
 ### Korzystanie ze współrzędnych geograficznych
 
+Wyszukiwanie lokalizacji jest realizowane za pomocą biblioteki [geonames](https://github.com/qba73/geonames), klienta usług GeoNames Web Services napisanego w Go.
+
+Biblioteka umożliwia pobieranie współrzędnych geograficznych, wyszukiwanie kodów pocztowych oraz uzyskiwanie informacji o wysokości nad poziomem morza.
+
 ### Zastosowania w automatyce
 
 ### Aktualność i dostępność danych
